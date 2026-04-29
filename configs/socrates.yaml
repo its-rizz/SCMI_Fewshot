@@ -1,0 +1,18 @@
+# Socrates dataset — 10 imgs/class, full K-shot sweep.
+# Reproduces /home/puneet/Rizwan/MTP/GEMINI/Socrates results.
+
+train_dir: /home/puneet/SCMI_Datasets/Socrates/train
+test_dir: /home/puneet/SCMI_Datasets/Socrates/test
+output_root: ./runs/socrates_10img
+
+n_way: 5
+q_query: 10
+k_shot_list: [1, 2, 3, 5, 10]
+
+max_train_images_per_class: 10
+val_images_per_class: 4
+
+episodes: 3000
+eval_every: 250
+
+# Everything else uses the defaults baked into train.py / configs/default.yaml.

@@ -1,0 +1,15 @@
+# Core scientific stack
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+matplotlib>=3.6
+tqdm>=4.65
+PyYAML>=6.0
+
+# Image I/O / patch extraction
+opencv-python>=4.7
+
+# PyTorch — pin loosely. Install the build matching your CUDA toolkit from
+# https://pytorch.org/get-started/locally/  if pip's default wheel does not
+# match your hardware.
+torch>=2.0

@@ -1,0 +1,15 @@
+# FloreView dataset — 15 imgs/class, full K-shot sweep.
+
+train_dir: /home/puneet/SCMI_Datasets/FloreView/FloreView_Split/train
+test_dir: /home/puneet/SCMI_Datasets/FloreView/FloreView_Split/test
+output_root: ./runs/floreview_15img
+
+n_way: 5
+q_query: 10
+k_shot_list: [1, 2, 3, 5, 10]
+
+max_train_images_per_class: 15
+val_images_per_class: 4
+
+episodes: 3000
+eval_every: 250

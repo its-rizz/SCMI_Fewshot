@@ -1,0 +1,111 @@
+# SCMI few-shot ProtoNet — default config.
+#
+# Copy this file (e.g. `cp configs/default.yaml configs/my_dataset.yaml`),
+# edit the dataset paths and training settings to taste, then run:
+#
+#     python train.py --config configs/my_dataset.yaml
+#
+# Any value below can also be overridden from the command line via
+# repeated `--override key=value` flags, for example:
+#
+#     python train.py -c configs/default.yaml \
+#         -o train_dir=/data/MyDS/train \
+#         -o test_dir=/data/MyDS/test \
+#         -o max_train_images_per_class=15 \
+#         -o k_shot_list=[1,5,10] \
+#         -o episodes=5000
+
+# ----------------------------------------------------------------
+# Required: paths to dataset root folders.
+# Expected layout:
+#     <train_dir>/<class_name>/*.jpg
+#     <test_dir>/<class_name>/*.jpg
+# Class names that appear in *both* directories define the label set.
+# ----------------------------------------------------------------
+train_dir: null      # e.g. /data/Socrates/train
+test_dir: null       # e.g. /data/Socrates/test
+
+# Where every artifact (per-K-shot results, shared patch cache, summaries)
+# is written. Reusing the same `output_root` across runs lets the patch
+# cache be shared, which makes subsequent runs much faster.
+output_root: ./runs/scmi_fewshot
+
+seed: 42
+img_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"]
+
+# ----------------------------------------------------------------
+# Few-shot setup
+# ----------------------------------------------------------------
+n_way: 5             # classes per episode
+q_query: 10          # query images per class per episode
+k_shot_list: [1, 2, 3, 5, 10]   # support sizes to evaluate (one full run each)
+
+# ----------------------------------------------------------------
+# Training-data budget per class
+# ----------------------------------------------------------------
+# Cap on training images per class. The "few" in few-shot lives here.
+max_train_images_per_class: 10
+# Out of those selected images, this many are held out for episodic validation.
+val_images_per_class: 4
+
+# ----------------------------------------------------------------
+# Patch extraction (high-quality residual patches)
+# ----------------------------------------------------------------
+patch_size: 224
+patch_stride: 112
+top_k_train_patches: 10
+top_k_val_patches: 10
+top_k_test_patches: 10
+
+# Patch quality scoring: Q(P) = 1/3 sum_c [alpha*beta*(mu - mu^2)
+#                                          + (1 - alpha)*(1 - exp(gamma * sigma))]
+quality_alpha: 0.7
+quality_beta: 4.0
+# YAML can't hold math.log(0.01); we set the numeric value directly.
+quality_gamma: -4.605170185988091
+
+# ----------------------------------------------------------------
+# Caching
+# ----------------------------------------------------------------
+use_patch_cache: true
+rebuild_patch_cache: false
+shared_cache_dir_name: shared_patch_cache
+
+# ----------------------------------------------------------------
+# Training
+# ----------------------------------------------------------------
+episodes: 3000
+eval_every: 250
+
+val_n_way: 5
+val_k_shot: 2
+val_q_query: 2
+val_episodes: 200
+
+lr: 0.0001
+weight_decay: 0.0001
+embedding_dim: 256
+grad_clip_norm: 5.0
+
+# ----------------------------------------------------------------
+# Augmentation (applied on cached residual tensors)
+# ----------------------------------------------------------------
+use_augmentation: true
+aug_flip_prob: 0.5
+aug_noise_prob: 0.2
+aug_noise_std: 0.01
+
+# ----------------------------------------------------------------
+# Testing
+# ----------------------------------------------------------------
+test_batch_size: 64
+
+# When true, final per-class prototypes are built from *all* selected
+# training images. When false, only the episodic-train split is used.
+use_all_selected_for_final_prototypes: true
+
+# ----------------------------------------------------------------
+# Checkpoint filenames (kept inside each per-K-shot run directory)
+# ----------------------------------------------------------------
+best_model_name: best_protonet_by_val.pth
+last_model_name: last_protonet.pth

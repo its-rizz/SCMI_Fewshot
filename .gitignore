@@ -1,0 +1,46 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------------------------------
+# Project-specific: outputs and large intermediates that should NOT
+# be committed (datasets, model checkpoints, patch caches, logs).
+# ----------------------------------------------------------------
+runs/
+results/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.h5
+
+# Patch caches written by PatchBank
+shared_patch_cache/
+
+# Logs
+*.log
+*.nohup
+nohup.out
+
+# CSVs/PNGs produced by the trainer in run dirs are excluded via runs/ above,
+# but allow YAML/JSON in configs/ and committed README artifacts.

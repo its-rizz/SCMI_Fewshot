@@ -1,0 +1,31 @@
+# VISION-35 dataset — sweep over imgs/class budgets.
+#
+# This config defaults to 15 imgs/class. To reproduce the 10 / 15 / 20 imgs/class
+# sweep used in the experiments, run three times overriding the budget and
+# output root, e.g.:
+#
+#     python train.py -c configs/vision35.yaml \
+#         -o max_train_images_per_class=10 \
+#         -o output_root=./runs/vision35_10img
+#
+#     python train.py -c configs/vision35.yaml \
+#         -o max_train_images_per_class=15 \
+#         -o output_root=./runs/vision35_15img
+#
+#     python train.py -c configs/vision35.yaml \
+#         -o max_train_images_per_class=20 \
+#         -o output_root=./runs/vision35_20img
+
+train_dir: /home/puneet/SCMI_Datasets/Vision/train
+test_dir: /home/puneet/SCMI_Datasets/Vision/test
+output_root: ./runs/vision35_15img
+
+n_way: 5
+q_query: 10
+k_shot_list: [1, 2, 3, 5, 10]
+
+max_train_images_per_class: 15
+val_images_per_class: 4
+
+episodes: 3000
+eval_every: 250
